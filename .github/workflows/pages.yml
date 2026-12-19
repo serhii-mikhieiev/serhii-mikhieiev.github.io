@@ -1,0 +1,66 @@
+name: Pages
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      approved_manifest_sha256:
+        description: SHA-256 of the owner-approved public-manifest.json
+        required: true
+        type: string
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: python checks/verify_site.py site public-manifest.json
+      - run: python -m unittest discover -s checks -p test_verify_site.py -v
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22.18.0
+      - run: npm ci --ignore-scripts
+      - run: google-chrome --version
+      - run: npm run check:browser
+  build:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: verify
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Verify the owner-approved manifest digest
+        env:
+          APPROVED_SHA: ${{ inputs.approved_manifest_sha256 }}
+        run: |
+          python -c "import hashlib,os,re; from pathlib import Path; s=os.environ['APPROVED_SHA']; assert re.fullmatch('[a-f0-9]{64}',s); assert hashlib.sha256(Path('public-manifest.json').read_bytes()).hexdigest()==s"
+          python checks/verify_site.py site public-manifest.json
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b
+      - uses: actions/upload-pages-artifact@7b1f4a764d45c48632c6b24a0339c27f5614fb0b
+        with:
+          path: site
+  deploy:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy reviewed site
+        id: deployment
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e
+
