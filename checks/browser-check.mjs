@@ -100,7 +100,7 @@ try{
    assert.equal(await online.count(),5);
    const onlineUrls=await online.evaluateAll(links=>links.map(a=>a.href));
    assert.equal(new Set(onlineUrls).size,5);
-   assert.equal(await page.locator('.page2 .online-resources h2').innerText(),'Online');
+   assert.equal((await page.locator('.page2 .online-resources h2').textContent())?.trim(),'Online');
    assert.equal(await page.locator('.page1 [data-link=hub]').count(),0);
    assert.equal(await page.getByText('Unterschrift',{exact:true}).count(),0);
 
