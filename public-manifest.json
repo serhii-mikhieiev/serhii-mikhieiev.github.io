@@ -587,6 +587,136 @@
       "sha256": "f5f173a202b642bb51340d91b10655d8b0249641123440d8a9036e6ad51abf66"
     },
     {
+      "path": "assets/v05-ai-product-discovery-01_WORKFLOW_ALL_NODES_GREEN_V1_2.png",
+      "bytes": 667049,
+      "sha256": "3f59d8a2f6688e627c0f7de164460039e8a07d798e14e9bd60bdf54a282d03a8"
+    },
+    {
+      "path": "assets/v05-ai-product-discovery-02_FINAL_JUDGE_CAND0001_SCORE90.png",
+      "bytes": 1184128,
+      "sha256": "64f7a49f7799d236482f5af22e271dc8af57124ab2615ffb250618467baf74a4"
+    },
+    {
+      "path": "assets/v05-ai-product-discovery-03_MULTILINGUAL_QUALITY_CHECK_PASS.png",
+      "bytes": 1007536,
+      "sha256": "2cd2b4d10d9a3433ee917f468b1913b7db861fffe2bf863f0d724da5ade010dc"
+    },
+    {
+      "path": "assets/v05-ai-product-discovery-04_PUBLIC_OUTPUT_SAFETY_PASS.png",
+      "bytes": 1118228,
+      "sha256": "a3bf461ea0d828503bbf09251047010fe266ddfad9eaa07a85f95fd30e62ae82"
+    },
+    {
+      "path": "assets/v05-belegabgleich-01_upload.jpg",
+      "bytes": 200199,
+      "sha256": "aa088f9a37c034567d61e8c359965454710de40bd847b25b69a2bf410d90201c"
+    },
+    {
+      "path": "assets/v05-belegabgleich-02_result.jpg",
+      "bytes": 115249,
+      "sha256": "82fc69cec14d171654315c7981636b94f1ff6ed4f945fb0021c878d2bfd5beeb"
+    },
+    {
+      "path": "assets/v05-belegabgleich-03_position.jpg",
+      "bytes": 119551,
+      "sha256": "7abc76e7cbd568226bcceb6cf6670f532dc3302dc9c7021ae1d9a7851db38603"
+    },
+    {
+      "path": "assets/v05-belegabgleich-04_source.jpg",
+      "bytes": 73312,
+      "sha256": "aa801dab035361fe1f7ad287280a969669505ff538e382665070fa302029738a"
+    },
+    {
+      "path": "assets/v05-belegabgleich-05_review_decision.jpg",
+      "bytes": 125603,
+      "sha256": "6ec1a742ce87993d6d1fef48af4c8e98e17556afb43315f1732ce858ca64a905"
+    },
+    {
+      "path": "assets/v05-iriva-01_intake.png",
+      "bytes": 338140,
+      "sha256": "1a0595ce2bd3e545fbf0fd6f86b50e887aa3e4b4c9a11fc6c3f51957e448ed5e"
+    },
+    {
+      "path": "assets/v05-iriva-02_mismatch.png",
+      "bytes": 289971,
+      "sha256": "ef1c61d3747333ce18fd5e6048945b1f4b0d0c53fcdfdb4c8759e98c87e491d3"
+    },
+    {
+      "path": "assets/v05-iriva-03_comparison.png",
+      "bytes": 360519,
+      "sha256": "970c8a14b6835d9bd2eff6c9e661b6a1063b87d83fd467dbad54750c3d71a96d"
+    },
+    {
+      "path": "assets/v05-iriva-04_source.png",
+      "bytes": 116474,
+      "sha256": "96abe94d4557254ec0c2ced17fa4f66e0c10da3d271c380f7704a71ed1268733"
+    },
+    {
+      "path": "assets/v05-iriva-05_correction.png",
+      "bytes": 669015,
+      "sha256": "d99ca7c9b6c71347797387071606843761a8fee33cc88da66dfd211affb4dedc"
+    },
+    {
+      "path": "assets/v05-iriva-06_approval_history.png",
+      "bytes": 593672,
+      "sha256": "d646aba80ee413dfedd9a0c94a62c3fb4194e699033084e03212467eb74438b7"
+    },
+    {
+      "path": "assets/v05-iriva-07_replacement_accepted_detail.png",
+      "bytes": 131178,
+      "sha256": "cbb5737df92f81648f36eb689e4819c18265767e26e953aaae694c9b6ff682e5"
+    },
+    {
+      "path": "assets/v05-msereserve-01_start.png",
+      "bytes": 107659,
+      "sha256": "4da256fcd36d862e123da45c6281261c3924db6fca42bc342055d4b17b0592e0"
+    },
+    {
+      "path": "assets/v05-msereserve-02_alternatives.png",
+      "bytes": 58132,
+      "sha256": "8f515c150f49395204ac99c6de95569c1a9173683e72197dc71a7dd6b56cdfb8"
+    },
+    {
+      "path": "assets/v05-msereserve-03_contact_confirm.jpg",
+      "bytes": 208442,
+      "sha256": "d09e9833deb617e7a127a2c26fc7e51590e2a4c1e29ae9ea86ca44791008ae91"
+    },
+    {
+      "path": "assets/v05-msereserve-04_confirmed.jpg",
+      "bytes": 103057,
+      "sha256": "fb1295e253a7982cc78d7c24db2a6f019fde2aa5cbd6b2f5e38ac6c5c759a89c"
+    },
+    {
+      "path": "assets/v05-msereserve-05_table_plan.jpg",
+      "bytes": 151067,
+      "sha256": "1594a55d3acecb5a383dda4c74f611ae521716c344021b3d2eba51868b6b23e0"
+    },
+    {
+      "path": "assets/v05-terminfinder-01_people.jpg",
+      "bytes": 201476,
+      "sha256": "babd740b66d7ea34f40f4be76db96ebd1102dc3a84f0b8c5bedce1c8b2c93467"
+    },
+    {
+      "path": "assets/v05-terminfinder-03_alternative.jpg",
+      "bytes": 76651,
+      "sha256": "df14c28ca4eac9d07942b36caef09be9a5588096869ad82f4e7d7c0bdcdd65df"
+    },
+    {
+      "path": "assets/v05-terminfinder-04_recheck_before_create.jpg",
+      "bytes": 93838,
+      "sha256": "922e0008cd8c1867c981c9e1a3311cf8370577bf7ff0f245b215ca007e322ae7"
+    },
+    {
+      "path": "assets/v05-terminfinder-05_created.jpg",
+      "bytes": 80535,
+      "sha256": "3c900df8bfd4ff2c72fc777efc288139a602f7b017b66b9f0c0bd40894b6886a"
+    },
+    {
+      "path": "assets/v05-terminfinder-07_conflict_rejected.jpg",
+      "bytes": 206476,
+      "sha256": "69ce4502ab220d86229aee8993c83e9f026e46a563db2c91dc193409090ad07e"
+    },
+    {
       "path": "assets/verity-fire-original.png",
       "bytes": 2128239,
       "sha256": "0d34785e7635043670e54655f9a469c8b5b87c46b14109f2e31d974d47cb57b7"
@@ -608,33 +738,35 @@
     },
     {
       "path": "docs/lebenslauf-ats-de.pdf",
-      "bytes": 201765,
-      "sha256": "060ecf515f27765e22e13a313f639dde55429dd94d25c6e4f41bdaa55b184182"
+      "bytes": 608300,
+      "sha256": "6cd27da02f191e335f206e0b926ec93e5d491775acfd17ebe0541b20493ac553"
     },
     {
       "path": "docs/lebenslauf-design-de.pdf",
-      "bytes": 1255373,
-      "sha256": "1957ee00829cade3a8f954fb30430d0d82ccaea849705f0bc1e9ece29677cf98"
+      "bytes": 1661898,
+      "sha256": "922ae18fac0b54a467e9eaf1e1ac23108975363c53e71323d287940810be0483"
     },
     {
       "path": "docs/portfolio-de.pdf",
-      "bytes": 1808181,
-      "sha256": "5b32ebb164dfd60a613babff006e23368940306422b6d08b9c3dae0d9684444d"
+      "bytes": 10248465,
+      "sha256": "b764a0f36b2d449bd638bb41f9323ada6425930dca1a11f48b94a97971939aec"
     },
     {
       "path": "index.html",
-      "bytes": 424228,
-      "sha256": "d78f5ca0add10ba27576359d8c2efac16aca94ec2ee0f7b01a24f6f96d660b2a"
+      "bytes": 430112,
+      "sha256": "11f0ea4c01e46ef4a935559e47844202371c3f77019f6803ce9b77e03c0542f0"
     },
     {
       "path": "lebenslauf.html",
-      "bytes": 119102,
-      "sha256": "b2fd3b0823f9ab71c1ce49afacbc66582cb6775d3a282a884fbfc4aa392a16f9"
+      "bytes": 120264,
+      "sha256": "52248b7ee8cfeac7ec0667a6e7d6187811a5f48b51e99c68e0b009f20eb209c2"
     }
   ],
   "approved_external_urls": [
     "https://github.com/serhii-mikhieiev",
     "https://github.com/serhii-mikhieiev/availability-core",
-    "https://github.com/serhii-mikhieiev/document-reconciliation"
+    "https://github.com/serhii-mikhieiev/document-reconciliation",
+    "https://www.malt.com/profile/serhiimikhieiev?overview",
+    "https://www.freelancermap.de/profil/serhii-mikhieiev"
   ]
 }

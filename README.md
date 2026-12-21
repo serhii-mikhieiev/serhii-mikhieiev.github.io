@@ -1,8 +1,8 @@
-# Portfolio Hub · V68
+# Portfolio Hub · V70
 
 **Deutsch** · [English](README.en.md)
 
-Interaktives Engineering-Portfolio von Serhii Mikhieiev mit zwölf Projekten, Deutsch und Englisch, vier Designvarianten, Workflow-Animationen und ausgewählten technischen Nachweisen.
+Interaktives Engineering-Portfolio von Serhii Mikhieiev mit ausgewählten Softwareprojekten, Deutsch und Englisch, vier Designvarianten, Workflow-Animationen und ausgewählten technischen Nachweisen.
 
 [Portfolio Hub](https://serhii-mikhieiev.github.io/?lang=de) · [Interaktiver Lebenslauf](https://serhii-mikhieiev.github.io/lebenslauf.html?lang=de) · [GitHub-Profil](https://github.com/serhii-mikhieiev)
 

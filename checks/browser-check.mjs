@@ -35,7 +35,7 @@ const counts={navLayouts:0,screenDialogs:0,documentDialogs:0,workflowPlays:0};
 const cases=[], failures=[], played=new Set(), links=new Set(), errors=[];
 const ids=['terminfinder','belegabgleich','ai-product-discovery','msereserve','iriva','live-sufler','qa-lab','alpha','factor-news','road-party','offline-dashboard','mediaforge'];
 const nav=['dashboard','projects','tech','lab','quality','media','contact','code'];
-const approved=new Set(['https://github.com/serhii-mikhieiev','https://github.com/serhii-mikhieiev/availability-core','https://github.com/serhii-mikhieiev/document-reconciliation']);
+const approved=new Set(['https://github.com/serhii-mikhieiev','https://github.com/serhii-mikhieiev/availability-core','https://github.com/serhii-mikhieiev/document-reconciliation','https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev']);
 let page;
 async function save(){await writeFile(resolve(evidence,'browser-results.json'),JSON.stringify({browser:browser.version(),counts,cases,failures,played:[...played].sort(),links:[...links].sort(),errors},null,2));}
 async function check(name,fn){try{await fn();cases.push(name);}catch(e){failures.push({name,error:String(e)});console.error(name,String(e).slice(0,350));await page?.screenshot({path:resolve(evidence,'failure-'+failures.length+'.png')}).catch(()=>{});} await save();}
@@ -84,6 +84,38 @@ try{
  await check('search categories code and navigation',async()=>{await goto('?lang=de&section=projects');await page.keyboard.press('Control+k');assert(await page.locator('#search').evaluate(x=>x===document.activeElement));await page.locator('#search').fill('Terminfinder');assert(await page.locator('button.project').count()>=1);assert(await page.locator('[data-project=terminfinder]').count());await page.locator('#search').fill('zz_no_results_zz');assert.equal(await page.locator('button.project').count(),0);await page.locator('#search').fill('');await click('[data-cat=all]');assert.equal(await page.locator('button.project').count(),12);await click('#nav [data-nav=tech]');await click('[data-tech]');assert(await page.locator('button.project').count()>0);await click('#nav [data-nav=code]');await click('[data-code-project]');assert(await page.locator('#project-code').count());assert(await page.locator('#project-code').evaluate(x=>x.open));await click('[data-back]');});
  await check('CV and PDF links both languages',async()=>{for(const lang of ['de','en']){await goto('lebenslauf.html?lang='+lang);assert.equal(await page.locator('html').getAttribute('lang'),lang);await scanLinks();await click('[data-lang='+ (lang==='de'?'en':'de') +']');assert.equal(await page.locator('html').getAttribute('lang'),lang==='de'?'en':'de');await click('#motion');await layout(lang==='de'?'en':'de');}for(const file of ['lebenslauf-ats-de.pdf','lebenslauf-design-de.pdf','portfolio-de.pdf']){const r=await page.request.get(origin+'/docs/'+file);assert.equal(r.status(),200);assert((await r.body()).subarray(0,5).toString()==='%PDF-');}await goto('404.html');await scanLinks();});
  await check('local reciprocal link navigation',async()=>{await goto('?lang=de&section=contact');await page.locator('a[href="lebenslauf.html?lang=de"]').click();assert.equal(new URL(page.url()).pathname,'/lebenslauf.html');await page.locator('a[href="index.html?lang=de"]').click();assert.equal(new URL(page.url()).pathname,'/index.html');await goto('?lang=en&project=terminfinder');assert.equal(await page.locator('.detail-path .repo-link').getAttribute('href'),'https://github.com/serhii-mikhieiev/availability-core');await goto('?lang=de&project=belegabgleich');assert.equal(await page.locator('.detail-path .repo-link').getAttribute('href'),'https://github.com/serhii-mikhieiev/document-reconciliation');});
+
+ // Candidate V70: check bilingual contact links, selected CV projects and real link focus.
+ for(const width of [320,390,1366])for(const lang of ['de','en'])await check('V70 contact & CV '+width+' '+lang,async()=>{
+   await page.setViewportSize({width,height:900});
+   await goto('?lang='+lang+'&section=contact');await layout(lang);await scanLinks();
+   for(const url of ['https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev']){
+     const a=page.locator('a[href="'+url+'"]');assert.equal(await a.count(),1);await a.focus();assert(await a.evaluate(el=>document.activeElement===el));
+   }
+   await goto('lebenslauf.html?lang='+lang);await layout(lang);await scanLinks();
+   assert.deepEqual(await page.locator('.project h3').evaluateAll(h=>h.map(e=>e.textContent.split('|')[0].trim())),['Terminfinder','Belegabgleich','IRIVA','MSEreserve','AI Product Discovery','Live Sufler']);
+   assert.equal(await page.locator('.independent-practice').count(),1);
+   assert.equal(await page.locator('.page1 .contact-links a').count(),1);
+   const online=page.locator('.page2 .online-resources a');
+   assert.equal(await online.count(),5);
+   const onlineUrls=await online.evaluateAll(links=>links.map(a=>a.href));
+   assert.equal(new Set(onlineUrls).size,5);
+   assert.equal(await page.locator('.page2 .online-resources h2').innerText(),'Online');
+   assert.equal(await page.locator('.page1 [data-link=hub]').count(),0);
+   assert.equal(await page.getByText('Unterschrift',{exact:true}).count(),0);
+
+   const other=lang==='de'?'en':'de';await click('[data-lang='+other+']');
+   assert.equal(await page.locator('[data-link=contact]').getAttribute('href'),'index.html?lang='+other+'&section=contact');
+   await page.locator('[data-link=contact]').click();await layout(other);assert.equal(new URL(page.url()).searchParams.get('section'),'contact');
+ });
+ for(const lang of ['de','en'])for(const id of ['terminfinder','belegabgleich'])await check('V70 unique repository link '+lang+' '+id,async()=>{
+   await goto('?lang='+lang+'&project='+id);
+   assert.equal(await page.locator('.repo-link').count(),1);
+   assert.equal(await page.locator('.detail-path .repo-link').count(),1);
+ });
+ for(const lang of ['de','en'])for(const id of ids)await check('V70 mobile direct '+lang+' '+id,async()=>{
+   await page.setViewportSize({width:390,height:844});await goto('?lang='+lang+'&project='+id);await layout(lang);assert.equal(new URL(page.url()).searchParams.get('project'),id);await scanLinks();
+ });
  await desktop.close();
  const motion=await browser.newContext({viewport:{width:1366,height:900},reducedMotion:'no-preference'});page=await setup(motion);
  for(const id of ids)await check('cover hover '+id,async()=>{await goto('?lang=en&section=projects');await page.locator('button.project[data-project='+id+']').hover();await video('button.project[data-project='+id+'] video');await page.mouse.move(2,2);await page.waitForFunction(()=>!document.querySelector('button.project video'));});
