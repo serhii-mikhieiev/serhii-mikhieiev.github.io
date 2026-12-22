@@ -35,7 +35,7 @@ const counts={navLayouts:0,screenDialogs:0,documentDialogs:0,workflowPlays:0};
 const cases=[], failures=[], played=new Set(), links=new Set(), errors=[];
 const ids=['terminfinder','belegabgleich','ai-product-discovery','msereserve','iriva','live-sufler','qa-lab','alpha','factor-news','road-party','offline-dashboard','mediaforge'];
 const nav=['dashboard','projects','tech','lab','quality','media','contact','code'];
-const approved=new Set(['https://github.com/serhii-mikhieiev','https://github.com/serhii-mikhieiev/availability-core','https://github.com/serhii-mikhieiev/document-reconciliation','https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev']);
+const approved=new Set(['https://github.com/serhii-mikhieiev','https://github.com/serhii-mikhieiev/availability-core','https://github.com/serhii-mikhieiev/document-reconciliation','https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev','https://www.linkedin.com/in/serhii-mikhieiev/']);
 let page;
 async function save(){await writeFile(resolve(evidence,'browser-results.json'),JSON.stringify({browser:browser.version(),counts,cases,failures,played:[...played].sort(),links:[...links].sort(),errors},null,2));}
 async function check(name,fn){try{await fn();cases.push(name);}catch(e){failures.push({name,error:String(e)});console.error(name,String(e).slice(0,350));await page?.screenshot({path:resolve(evidence,'failure-'+failures.length+'.png')}).catch(()=>{});} await save();}
@@ -89,7 +89,7 @@ try{
  for(const width of [320,390,1366])for(const lang of ['de','en'])await check('V70 contact & CV '+width+' '+lang,async()=>{
    await page.setViewportSize({width,height:900});
    await goto('?lang='+lang+'&section=contact');await layout(lang);await scanLinks();
-   for(const url of ['https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev']){
+   for(const url of ['https://www.malt.com/profile/serhiimikhieiev?overview','https://www.freelancermap.de/profil/serhii-mikhieiev','https://www.linkedin.com/in/serhii-mikhieiev/']){
      const a=page.locator('a[href="'+url+'"]');assert.equal(await a.count(),1);await a.focus();assert(await a.evaluate(el=>document.activeElement===el));
    }
    await goto('lebenslauf.html?lang='+lang);await layout(lang);await scanLinks();
@@ -97,9 +97,10 @@ try{
    assert.equal(await page.locator('.independent-practice').count(),1);
    assert.equal(await page.locator('.page1 .contact-links a').count(),1);
    const online=page.locator('.page2 .online-resources a');
-   assert.equal(await online.count(),5);
+   assert.equal(await online.count(),6);
    const onlineUrls=await online.evaluateAll(links=>links.map(a=>a.href));
-   assert.equal(new Set(onlineUrls).size,5);
+   assert.equal(new Set(onlineUrls).size,6);
+   assert(onlineUrls.includes('https://www.linkedin.com/in/serhii-mikhieiev/'));
    assert.equal((await page.locator('.page2 .online-resources h2').textContent())?.trim(),'Online');
    assert.equal(await page.locator('.page1 [data-link=hub]').count(),0);
    assert.equal(await page.getByText('Unterschrift',{exact:true}).count(),0);

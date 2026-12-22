@@ -738,28 +738,28 @@
     },
     {
       "path": "docs/lebenslauf-ats-de.pdf",
-      "bytes": 608300,
-      "sha256": "6cd27da02f191e335f206e0b926ec93e5d491775acfd17ebe0541b20493ac553"
+      "bytes": 608854,
+      "sha256": "f64e4ed4897e61fa049f7e92c5ff47877f3d2755c6eb226bdb46ebc0bcf650a8"
     },
     {
       "path": "docs/lebenslauf-design-de.pdf",
-      "bytes": 1661898,
-      "sha256": "922ae18fac0b54a467e9eaf1e1ac23108975363c53e71323d287940810be0483"
+      "bytes": 2018762,
+      "sha256": "1f503ce15b9665430aa4734472cedf35f6bab97840eda2f3d581323ed753bc7e"
     },
     {
       "path": "docs/portfolio-de.pdf",
-      "bytes": 10248465,
-      "sha256": "b764a0f36b2d449bd638bb41f9323ada6425930dca1a11f48b94a97971939aec"
+      "bytes": 10604282,
+      "sha256": "a701dc0e81a61a9764a98aedff8b8ebdc739f8ff415c35f5a6b57a0012b3d934"
     },
     {
       "path": "index.html",
-      "bytes": 430112,
-      "sha256": "11f0ea4c01e46ef4a935559e47844202371c3f77019f6803ce9b77e03c0542f0"
+      "bytes": 430254,
+      "sha256": "6752f2081797162afa0d42478ece2bc17ae1ab03fcd0ffc6a9d897a5ce19c56f"
     },
     {
       "path": "lebenslauf.html",
-      "bytes": 120264,
-      "sha256": "52248b7ee8cfeac7ec0667a6e7d6187811a5f48b51e99c68e0b009f20eb209c2"
+      "bytes": 120406,
+      "sha256": "43309ff8311460d21ceb6af0f1ae4dbadb2d02a4cc5539f994925307b979d433"
     }
   ],
   "approved_external_urls": [
@@ -767,6 +767,7 @@
     "https://github.com/serhii-mikhieiev/availability-core",
     "https://github.com/serhii-mikhieiev/document-reconciliation",
     "https://www.malt.com/profile/serhiimikhieiev?overview",
-    "https://www.freelancermap.de/profil/serhii-mikhieiev"
+    "https://www.freelancermap.de/profil/serhii-mikhieiev",
+    "https://www.linkedin.com/in/serhii-mikhieiev/"
   ]
 }
